@@ -1,6 +1,7 @@
 # Claude / Anthropic - Surge RULE-SET
 # Source: https://ip.net.coffee/claude/site.html
-# Snapshot: 2026-12-02
+# Supplement: https://code.claude.com/docs/en/desktop#network-access-requirements
+# Updated: 2026-12-04
 # Covers all listed service domains, including the KYC table.
 # anthropic.com includes api, cdn, mcp, console and workbench subdomains.
 # Shared vendor domains and keyword matches also affect their non-Claude traffic.
@@ -9,6 +10,7 @@
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.app
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-SUFFIX,claudemcpcontent.com
@@ -18,6 +20,7 @@ DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,anthropic.com.cdn.cloudflare.net
 DOMAIN,anthropic.auth0.com
+DOMAIN-SUFFIX,hcaptcha.com
 DOMAIN,anthropic-com.ghost.io
 
 # Identity verification
