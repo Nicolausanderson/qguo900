@@ -1022,3 +1022,9 @@
 .orangevps.com
 .tawk.to
 .claudeusercontent.com
+
+# 2026-12-05: DigiCert certificate status and Apple Push Notification service
+# These entries require this DOMAIN-SET to precede general Apple direct rules.
+ocsp.digicert.com
+.push.apple.com
+.push-apple.com.akadns.net
