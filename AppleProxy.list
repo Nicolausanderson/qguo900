@@ -1,0 +1,28 @@
+# AppleProxy: certificate-status checks and Apple Push Notification service
+# Updated: 2026-12-05
+# Use with Global and place before general Apple rules.
+# APNs is shared by apps; these rules do not distinguish app nationality.
+# Surge iOS: include-all-networks=true and include-apns=true are required.
+# Keep APNs TLS traffic outside HTTPS decryption.
+# Sources:
+# https://support.apple.com/102266
+# https://manual.nssurge.com/profile/general.html
+# https://manual.nssurge.com/rules/ruleset.html
+
+# DigiCert certificate-status check
+DOMAIN,ocsp.digicert.com
+
+# APNs hostnames
+DOMAIN-SUFFIX,push.apple.com
+DOMAIN-SUFFIX,push-apple.com.akadns.net
+
+# Apple-documented APNs address ranges (for connections without a hostname)
+IP-CIDR,17.249.0.0/16,no-resolve
+IP-CIDR,17.252.0.0/16,no-resolve
+IP-CIDR,17.57.144.0/22,no-resolve
+IP-CIDR,17.188.128.0/18,no-resolve
+IP-CIDR,17.188.20.0/23,no-resolve
+IP-CIDR6,2620:149:a44::/48,no-resolve
+IP-CIDR6,2403:300:a42::/48,no-resolve
+IP-CIDR6,2403:300:a51::/48,no-resolve
+IP-CIDR6,2a01:b740:a42::/48,no-resolve
