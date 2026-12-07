@@ -1,0 +1,4 @@
+# NAME: Certificate
+# Targeted certificate-status routing exceptions.
+# Place before broad Apple rules and select an available proxy policy.
+DOMAIN,ocsp.digicert.com
