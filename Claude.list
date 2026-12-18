@@ -1,49 +1,36 @@
 # Claude / Anthropic - Surge RULE-SET
-# Source: https://ip.net.coffee/claude/site.html
-# Supplement: https://code.claude.com/docs/en/desktop#network-access-requirements
-# Updated: 2026-12-04
-# Covers all listed service domains, including the KYC table.
-# anthropic.com includes api, cdn, mcp, console and workbench subdomains.
-# Shared vendor domains and keyword matches also affect their non-Claude traffic.
+# Updated: 2026-12-18
+# https://code.claude.com/docs/en/desktop#network-access-requirements
+# https://code.claude.com/docs/en/network-config
+# https://platform.claude.com/docs/en/api/ip-addresses
 
-# Core services
+# Claude services, Artifacts and MCP
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.site
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-SUFFIX,claudemcpcontent.com
 DOMAIN-SUFFIX,claudeusercontent.com
 
-# CDN and authentication
+# Service-specific CDN, authentication and error reporting hosts
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,anthropic.com.cdn.cloudflare.net
 DOMAIN,anthropic.auth0.com
-DOMAIN-SUFFIX,hcaptcha.com
 DOMAIN,anthropic-com.ghost.io
+DOMAIN,o1158394.ingest.us.sentry.io
 
-# Identity verification
-DOMAIN,maps.googleapis.com
-DOMAIN-SUFFIX,withpersona.com
-DOMAIN-SUFFIX,frompersona.com
+# Shared providers: match only requests from Claude on macOS.
+# Browsers and iOS use the profile's normal rules for these providers.
+AND,((PROCESS-NAME,/Applications/Claude.app/),(OR,((DOMAIN-SUFFIX,hcaptcha.com),(DOMAIN,challenges.cloudflare.com))))
+AND,((PROCESS-NAME,/Applications/Claude.app/),(OR,((DOMAIN,maps.googleapis.com),(DOMAIN-SUFFIX,withpersona.com),(DOMAIN-SUFFIX,frompersona.com))))
+AND,((PROCESS-NAME,/Applications/Claude.app/),(OR,((DOMAIN-SUFFIX,intercom.io),(DOMAIN-SUFFIX,intercomcdn.com),(DOMAIN,cdn.usefathom.com))))
+AND,((OR,((PROCESS-NAME,/Applications/Claude.app/),(PROCESS-NAME,claude))),(OR,((DOMAIN,http-intake.logs.us5.datadoghq.com),(DOMAIN,browser-intake-us5-datadoghq.com),(DOMAIN-SUFFIX,statsigapi.net))))
 
-# Telemetry
-DOMAIN-SUFFIX,sentry.io
-DOMAIN-SUFFIX,statsigapi.net
-DOMAIN,browser-intake-us5-datadoghq.com
-DOMAIN-KEYWORD,datadog
-DOMAIN-KEYWORD,sentry
-DOMAIN-KEYWORD,sift
-
-# Support and website analytics
-DOMAIN-SUFFIX,intercom.io
-DOMAIN-SUFFIX,intercomcdn.com
-DOMAIN,cdn.usefathom.com
-
-# IP fallback; Surge uses IP-CIDR6 and numeric ASN syntax.
-IP-CIDR,160.79.104.0/21,no-resolve
-IP-CIDR6,2607:6bc0::/32,no-resolve
-IP-ASN,399358,no-resolve
-
-# geosite is not a Surge rule type. No unrelated NTP domain expansion.
+# Client destinations for the Claude API, Console and claude.ai
+IP-CIDR,160.79.104.0/23,no-resolve
+IP-CIDR,153.61.224.0/22,no-resolve
+IP-CIDR6,2607:6bc0::/48,no-resolve
